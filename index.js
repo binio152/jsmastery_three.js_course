@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { aspective, dvh, dvw } from "./js/constant";
+import { degreesToGradians } from "./js/utils";
 
 const scence = new THREE.Scene();
 
@@ -24,7 +25,7 @@ const cube2 = new THREE.Mesh(
 cube2.position.set(1, 0, 0);
 
 const group = new THREE.Group().add(cube1, cube2);
-group.position.set(-1, -1, -  1);
+group.position.set(-1, -1, -1);
 scence.add(group);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -33,7 +34,7 @@ controls.dampingFactor = 0.1;
 
 const animate = () => {
   requestAnimationFrame(animate);
-  group.rotation.y += 0.1;
+  group.rotation.z += degreesToGradians(2);
   controls.update(); // update moi lan damping lam thay doi
   renderer.render(scence, camera);
 };
