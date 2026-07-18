@@ -25,7 +25,9 @@ const cube2 = new THREE.Mesh(
 cube2.position.set(1, 0, 0);
 
 const group = new THREE.Group().add(cube1, cube2);
-group.position.set(-1, -1, -1);
+group.position.set(0, 0, -1);
+group.scale.multiplyScalar(1.5);
+cube2.scale.multiplyScalar(2);
 scence.add(group);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -34,7 +36,6 @@ controls.dampingFactor = 0.1;
 
 const animate = () => {
   requestAnimationFrame(animate);
-  group.rotation.z += degreesToGradians(2);
   controls.update(); // update moi lan damping lam thay doi
   renderer.render(scence, camera);
 };
