@@ -13,21 +13,12 @@ renderer.setSize(dvw, dvh);
 document.body.appendChild(renderer.domElement);
 
 const cube1 = new THREE.Mesh(
-  new THREE.BoxGeometry(),
-  new THREE.MeshBasicMaterial({ color: "blue" }),
+  new THREE.PlaneGeometry(5, 3, 30, 4),
+  new THREE.MeshBasicMaterial({ wireframe: true }),
 );
 cube1.position.set(-1, 0, 0);
 
-const cube2 = new THREE.Mesh(
-  new THREE.BoxGeometry(),
-  new THREE.MeshBasicMaterial({ color: "blue" }),
-);
-cube2.position.set(1, 0, 0);
-
-const group = new THREE.Group().add(cube1, cube2);
-group.position.set(0, 0, -1);
-group.scale.multiplyScalar(1.5);
-cube2.scale.multiplyScalar(2);
+const group = new THREE.Group().add(cube1);
 scence.add(group);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -36,6 +27,7 @@ controls.dampingFactor = 0.1;
 
 const animate = () => {
   requestAnimationFrame(animate);
+  group.rotation.x += degreesToGradians(1);
   controls.update(); // update moi lan damping lam thay doi
   renderer.render(scence, camera);
 };
