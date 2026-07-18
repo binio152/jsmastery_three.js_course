@@ -2,6 +2,7 @@ import * as THREE from "three";
 
 // create a sence
 const scene = new THREE.Scene();
+scene.background = new THREE.Color("pink");
 
 // create a camera
 const camera = new THREE.PerspectiveCamera(
@@ -10,7 +11,10 @@ const camera = new THREE.PerspectiveCamera(
   0.1,
   1000,
 );
-camera.position.z = 2;
+camera.position.z = 4;
+camera.position.x = 3;
+camera.position.y = 2;
+camera.lookAt(new THREE.Vector3(0, 0, 0));
 
 // create a renderer
 const renderer = new THREE.WebGLRenderer({
