@@ -11,12 +11,14 @@ const gui = new GUI();
 const camera = new THREE.PerspectiveCamera(70, aspective, 0.1, 100);
 camera.position.z = 5;
 
-const light = new THREE.AmbientLight(0xffffff, 3);
+// const light = new THREE.AmbientLight(0xffffff, 3);
+const light = new THREE.PointLight(0xffffff, 10);
+light.position.set(5, 0, 0);
 scene.add(light);
 const lightHelper = new THREE.PointLightHelper(light);
 scene.add(lightHelper);
 gui
-  .add({ posX: 0 }, "posX", -10, 10, 0.1)
+  .add({ posX: 5 }, "posX", -10, 10, 0.1)
   .onChange((value) => (light.position.x = value));
 gui
   .add({ posY: 0 }, "posY", -10, 10, 0.1)
