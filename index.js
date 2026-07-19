@@ -11,21 +11,22 @@ const gui = new GUI();
 const camera = new THREE.PerspectiveCamera(70, aspective, 0.1, 100);
 camera.position.z = 5;
 
-// const light = new THREE.AmbientLight(0xffffff, 3);
-const light = new THREE.PointLight(0xffffff, 10);
-light.position.set(5, 0, 0);
-scene.add(light);
-const lightHelper = new THREE.PointLightHelper(light);
-scene.add(lightHelper);
+const light1 = new THREE.AmbientLight(0xffffff, 1);
+const light2 = new THREE.DirectionalLight(0xffffff, 3);
+light2.position.set(5, 0, 0);
+scene.add(light1);
+scene.add(light2);
+const lightHelper2 = new THREE.DirectionalLightHelper(light2);
+scene.add(lightHelper2);
 gui
   .add({ posX: 5 }, "posX", -10, 10, 0.1)
-  .onChange((value) => (light.position.x = value));
+  .onChange((value) => (light2.position.x = value));
 gui
-  .add({ posY: 0 }, "posY", -10, 10, 0.1)
-  .onChange((value) => (light.position.y = value));
+  .add({ posY: 0 }, "posY", -10, 30, 0.1)
+  .onChange((value) => (light2.position.y = value));
 gui
   .add({ posZ: 0 }, "posZ", -10, 10, 0.1)
-  .onChange((value) => (light.position.z = value));
+  .onChange((value) => (light2.position.z = value));
 
 const loader = new GLTFLoader();
 loader.load(
